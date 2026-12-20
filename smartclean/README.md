@@ -76,6 +76,20 @@ Puis exécutez (avec le Python du venv) :
 > L'entraînement MobileNetV2 est long sur CPU ; le meilleur modèle est
 > sauvegardé au fil des epochs dans `models/smartclean.keras`.
 
+## Dataset
+
+Les images proviennent du dataset **TrashNet** (Stanford), disponible sur
+GitHub : <https://github.com/garythung/trashnet> (~42 Mo, ~2 500 images).
+
+Correspondance des classes : cardboard→`papier_carton`, glass→`verre`,
+metal→`metal`, paper→`papier_carton`, plastic→`plastique`, trash→`autres`.
+La classe `organique` n'existe pas dans TrashNet : sa source doit être
+précisée.
+
+Après préparation : 3 550 images (train 2 485 / val 532 / test 533), avec un
+fort déséquilibre — `autres` ne compte que 141 images. Voir
+`reports/dataset_manifest.csv` et `reports/RAPPORT.md` pour le détail.
+
 ## Tests
 
 ```powershell
@@ -83,3 +97,12 @@ python -m pytest -q
 ```
 
 Les conseils de tri sont génériques et doivent être adaptés aux infrastructures locales.
+
+## Questions de réflexion
+
+1. Pourquoi le transfer learning plutôt qu'un CNN entraîné de zéro ?
+2. Comment le déséquilibre des classes affecte-t-il les métriques ?
+3. Un unique split suffit-il pour valider les performances ?
+4. Quels compromis entre inférence navigateur (TF.js) et serveur (Flask) ?
+
+Voir `reports/RAPPORT.md` pour l'analyse complète.
