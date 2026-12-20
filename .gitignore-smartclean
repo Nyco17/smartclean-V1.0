@@ -1,0 +1,7 @@
+smartclean/data/raw/
+smartclean/data/processed/
+smartclean/models/
+__pycache__/
+*.pyc
+.env
+.venv/

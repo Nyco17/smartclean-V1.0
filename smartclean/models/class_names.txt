@@ -1,0 +1,6 @@
+autres
+metal
+organique
+papier_carton
+plastique
+verre

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMARTCLEAN — Reconnaissance & tri</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone">
+    <header>
+      <div class="brand"><span class="logo">♻</span><div><strong>SMARTCLEAN</strong><small>Reconnaissance & tri</small></div></div>
+      <button class="menu" type="button" aria-label="Menu">☰</button>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Solution intelligente</span>
+      <h1>Triez vos déchets simplement</h1>
+      <p>Prenez une photo ou choisissez une image pour identifier le déchet.</p>
+    </section>
+
+    <section class="scan-card">
+      <div class="scan-zone" id="scan-zone">
+        <div class="camera">📷</div>
+        <strong>Aperçu de l’image</strong>
+        <span>Photo prise par l’utilisateur</span>
+      </div>
+      <label class="primary" for="photo">📸 Prendre ou choisir une photo</label>
+      <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+    </section>
+
+    <section class="result" id="result">
+      <div>
+        <span id="result-label">Démonstration prête</span>
+        <strong id="category">Modèle à entraîner</strong>
+      </div>
+      <div class="category" id="category-tag">NON ANALYSÉ</div>
+      <p id="advice">Ajoutez un modèle entraîné pour obtenir une reconnaissance réelle.</p>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="active" type="button">⌂<span>Accueil</span></button>
+      <button type="button">◉<span>Catégories</span></button>
+      <button type="button">ⓘ<span>Conseils</span></button>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

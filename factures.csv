@@ -1,0 +1,9 @@
+invoice_id,supplier_id,department_id,invoice_date,amount,description,status
+FAC-001,FOUR-001,DP-TRV,2026-01-05,500000,Achat de ciment,Validee
+FAC-002,FOUR-002,DP-TRV,2026-01-06,480000,Achat de ciment,Validee
+FAC-003,FOUR-001,DP-TRV,2026-01-06,500000,Achat de ciment,Validee
+FAC-004,FOUR-003,DP-SNT,2026-01-10,2000000,Ordinateurs,En attente
+FAC-005,FOUR-003,DP-SNT,2026-02-10,2150000,Ordinateurs,Validee
+FAC-006,FOUR-004,DP-EDU,2026-02-12,750000,Fournitures scolaires,Validee
+FAC-007,FOUR-004,DP-EDU,2026-02-12,750000,Fournitures scolaires,Validee
+FAC-008,FOUR-005,DP-TRV,2026-03-01,3500000,Construction rurale,En attente

@@ -1,0 +1,26 @@
+# Environnements et caches Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Données SMARTCLEAN (volumineuses, régénérables via src/prepare_data.py)
+smartclean/data/
+smartclean/data_processed/
+
+# Artefacts intermédiaires d'export TF.js / Keras
+smartclean/models/smartclean_savedmodel/
+smartclean/models/model.weights.h5
+smartclean/models/config.json
+smartclean/models/metadata.json
+
+# Secrets et variables d'environnement
+.env
+*.env
+
+# Fichiers système
+Thumbs.db
+.DS_Store

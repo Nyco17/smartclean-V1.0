@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c7c59">
+  <title>SMARTCLEAN — Tri intelligent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Accueil SMARTCLEAN">
+        <span class="logo">♻</span>
+        <span class="brand-text"><strong>SMARTCLEAN</strong><small>Reconnaissance &amp; tri</small></span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a href="#categories">Catégories</a>
+        <a href="#conseils">Conseils</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="hero">
+          <span class="badge">Solution intelligente</span>
+          <h1>Triez vos déchets simplement</h1>
+          <p>Photographiez un déchet pour obtenir sa catégorie et une recommandation de tri.</p>
+        </section>
+
+        <section class="scanner" aria-label="Analyse d'une photographie">
+          <form id="scan-form">
+            <div class="scan-zone">
+              <div class="placeholder" id="placeholder">
+                <span class="camera">📷</span>
+                <strong>Ajouter une photographie</strong>
+                <small>JPG, PNG ou WebP · 10 Mo maximum</small>
+              </div>
+              <img id="preview" alt="Aperçu du déchet sélectionné" hidden>
+            </div>
+
+            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="actions">
+              <label class="primary" for="photo">📸 Prendre ou choisir une photo</label>
+              <button class="analyse" id="analyse-button" type="submit" disabled>Analyser</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="result" id="result" aria-live="polite" hidden></section>
+      </div>
+
+      <aside class="side-col">
+        <section class="panel" id="categories">
+          <h2>Catégories</h2>
+          <ul class="category-list">
+            <li><span class="cat-icon" aria-hidden="true">🧴</span><span>Plastique</span></li>
+            <li><span class="cat-icon" aria-hidden="true">📄</span><span>Papier / carton</span></li>
+            <li><span class="cat-icon" aria-hidden="true">🍾</span><span>Verre</span></li>
+            <li><span class="cat-icon" aria-hidden="true">🔩</span><span>Métal</span></li>
+            <li><span class="cat-icon" aria-hidden="true">🍂</span><span>Déchets organiques</span></li>
+            <li><span class="cat-icon" aria-hidden="true">❓</span><span>Autres déchets</span></li>
+          </ul>
+        </section>
+        <section class="panel" id="conseils">
+          <h2>Conseils de tri</h2>
+          <ul class="tips">
+            <li>Videz et rincez les emballages avant de les trier.</li>
+            <li>Retirez les films plastiques et les opercules quand c'est possible.</li>
+            <li>Le verre et le papier-carton doivent être propres et secs.</li>
+            <li>En cas de doute, consultez les consignes de votre commune.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <a class="active" href="/"><span>⌂</span><small>Accueil</small></a>
+      <a href="#categories"><span>◉</span><small>Catégories</small></a>
+      <a href="#conseils"><span>ⓘ</span><small>Conseils</small></a>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

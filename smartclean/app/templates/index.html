@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c7c59">
+  <title>SMARTCLEAN — Tri intelligent</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Accueil SMARTCLEAN">
+        <span class="logo">♻</span>
+        <span class="brand-text"><strong>SMARTCLEAN</strong><small>Reconnaissance &amp; tri</small></span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale">
+        <a href="#categories">Catégories</a>
+        <a href="#conseils">Conseils</a>
+      </nav>
+    </header>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="hero">
+          <span class="badge">Solution intelligente</span>
+          <h1>Triez vos déchets simplement</h1>
+          <p>Photographiez un déchet pour obtenir sa catégorie et une recommandation de tri.</p>
+        </section>
+
+        <section class="scanner" aria-label="Analyse d'une photographie">
+          <form id="scan-form" action="/" method="post" enctype="multipart/form-data">
+            <div class="scan-zone">
+              <div class="placeholder" id="placeholder">
+                <span class="camera">📷</span>
+                <strong>Ajouter une photographie</strong>
+                <small>JPG, PNG ou WebP · 10 Mo maximum</small>
+              </div>
+              <img id="preview" alt="Aperçu du déchet sélectionné" hidden>
+            </div>
+
+            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="actions">
+              <label class="primary" for="photo">📸 Prendre ou choisir une photo</label>
+              <button class="analyse" id="analyse-button" type="submit" disabled>Analyser</button>
+            </div>
+          </form>
+        </section>
+
+        {% if result %}
+          <section class="result {{ 'error-result' if result.error else '' }}" aria-live="polite">
+            {% if result.error %}
+              <span class="result-kicker">Analyse impossible</span>
+              <h2>{{ result.error }}</h2>
+              {% if result.detail %}<p>{{ result.detail }}</p>{% endif %}
+            {% else %}
+              <div class="result-heading">
+                <span class="result-kicker">Catégorie détectée</span>
+                <strong>{{ result.category_label }}</strong>
+              </div>
+              <div class="confidence-row"><span>Confiance</span><strong>{{ result.confidence }} %</strong></div>
+              <div class="confidence-track"><span style="width: {{ result.confidence }}%"></span></div>
+              <p class="advice"><span>♻</span>{{ result.advice }}</p>
+            {% endif %}
+          </section>
+        {% endif %}
+      </div>
+
+      <aside class="side-col">
+        <section class="panel" id="categories">
+          <h2>Catégories</h2>
+          <ul class="category-list">
+            {% for key, label, icon in categories %}
+              <li><span class="cat-icon" aria-hidden="true">{{ icon }}</span><span>{{ label }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section class="panel" id="conseils">
+          <h2>Conseils de tri</h2>
+          <ul class="tips">
+            <li>Videz et rincez les emballages avant de les trier.</li>
+            <li>Retirez les films plastiques et les opercules quand c'est possible.</li>
+            <li>Le verre et le papier-carton doivent être propres et secs.</li>
+            <li>En cas de doute, consultez les consignes de votre commune.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <a class="active" href="/"><span>⌂</span><small>Accueil</small></a>
+      <a href="#categories"><span>◉</span><small>Catégories</small></a>
+      <a href="#conseils"><span>ⓘ</span><small>Conseils</small></a>
+    </nav>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
